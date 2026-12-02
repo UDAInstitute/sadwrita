@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import { useTheme } from "../components/ThemeProvider";
+import {
+  getFollowedItems,
+  saveFollowedItems,
+  type FollowedItem,
+} from "../../lib/reader-space-data";
 
 type Filter =
   | "all"
@@ -15,6 +21,30 @@ export default function BooksPage() {
   const { theme } = useTheme();
   const [activeFilter, setActiveFilter] = useState<Filter>("all");
   const [openIndex, setOpenIndex] = useState<string | null>(null);
+  const [followedBookIds, setFollowedBookIds] = useState<string[]>([]);
+  const [followingLoaded, setFollowingLoaded] = useState(false);
+  const [followingError, setFollowingError] = useState("");
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        setFollowedBookIds(
+          getFollowedItems()
+            .filter((item) => item.type === "book")
+            .map((item) => item.id),
+        );
+      } catch (error) {
+        console.error("Unable to read followed books from Reader's Space.", error);
+        setFollowingError(
+          "Your followed books could not be read. Check browser storage and try again.",
+        );
+      } finally {
+        setFollowingLoaded(true);
+      }
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const books = [
     {
@@ -59,6 +89,41 @@ export default function BooksPage() {
     activeFilter === "all"
       ? books
       : books.filter((book) => book.status === activeFilter);
+
+  const toggleFollowedBook = (book: (typeof books)[number]) => {
+    try {
+      const currentItems = getFollowedItems();
+      const alreadyFollowed = currentItems.some(
+        (item) => item.type === "book" && item.id === book.archiveId,
+      );
+      const nextItems: FollowedItem[] = alreadyFollowed
+        ? currentItems.filter(
+            (item) => !(item.type === "book" && item.id === book.archiveId),
+          )
+        : [
+            ...currentItems,
+            {
+              id: book.archiveId,
+              type: "book",
+              title: book.title,
+              href: "/books",
+            },
+          ];
+
+      saveFollowedItems(nextItems);
+      setFollowedBookIds((current) =>
+        alreadyFollowed
+          ? current.filter((id) => id !== book.archiveId)
+          : [...current, book.archiveId],
+      );
+      setFollowingError("");
+    } catch (error) {
+      console.error("Unable to update followed books in Reader's Space.", error);
+      setFollowingError(
+        "This book could not be saved to Reader's Space. Check browser storage and try again.",
+      );
+    }
+  };
 
   return (
     <>
@@ -199,15 +264,36 @@ export default function BooksPage() {
                     </p>
                     <button
                       type="button"
-                      className="mt-6 inline-flex min-h-11 items-center text-[11px] tracking-[0.28em] uppercase transition-opacity hover:opacity-60 sm:mt-8"
+                      disabled={!followingLoaded}
+                      aria-pressed={followedBookIds.includes(book.archiveId)}
+                      onClick={() => toggleFollowedBook(book)}
+                      className="mt-6 inline-flex min-h-11 items-center text-[11px] tracking-[0.2em] uppercase transition-opacity hover:opacity-60 disabled:cursor-wait disabled:opacity-50 sm:mt-8"
                     >
-                      ✦ Follow This Book
+                      {followedBookIds.includes(book.archiveId)
+                        ? "✦ Unfollow This Book"
+                        : "✦ Follow This Book"}
                     </button>
+                    {followedBookIds.includes(book.archiveId) && (
+                      <Link
+                        href="/readers-space/overview#following"
+                        className="ml-5 inline-flex min-h-11 items-center text-[10px] tracking-[0.18em] text-archive-muted underline underline-offset-4 transition-opacity hover:opacity-60"
+                      >
+                        View in Reader&apos;s Space
+                      </Link>
+                    )}
                   </div>
                 </article>
               );
             })}
           </section>
+        )}
+        {followingError && (
+          <p
+            role="alert"
+            className="mt-8 border-l border-archive-border-strong pl-4 font-mono text-[10px] leading-relaxed text-archive-muted"
+          >
+            {followingError}
+          </p>
         )}
         </div>
       </main>

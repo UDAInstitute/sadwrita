@@ -167,3 +167,7 @@ export function saveReadingActivity(
 export function getFollowedItems(): FollowedItem[] {
   return readArray(followingKey, isFollowedItem);
 }
+
+export function saveFollowedItems(items: FollowedItem[]) {
+  window.localStorage.setItem(followingKey, JSON.stringify(items));
+}

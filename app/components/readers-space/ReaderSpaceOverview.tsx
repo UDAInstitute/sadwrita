@@ -252,6 +252,19 @@ export default function ReaderSpaceOverview({
     return () => window.cancelAnimationFrame(frame);
   }, [router, works]);
 
+  useEffect(() => {
+    if (isLoading && !pageError) return;
+
+    const targetId = window.location.hash.slice(1);
+    if (!targetId) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView();
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [isLoading, pageError]);
+
   const shelfEntries: ShelfEntry[] = shelfIds.map((id) => {
     const work = works.find(
       (item) => item.archiveId === id || item.legacyArchiveId === id,
