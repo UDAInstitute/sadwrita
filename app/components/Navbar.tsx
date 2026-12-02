@@ -48,7 +48,7 @@ export default function Navbar() {
     <PersistentHeader position="fixed" className="text-foreground">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-24 max-w-[1800px] items-center justify-between px-5 sm:px-10 lg:px-12"
+        className="archive-shell archive-gutter flex h-20 items-center justify-between sm:h-24"
       >
         <Link
           href="/"
@@ -103,9 +103,9 @@ export default function Navbar() {
         id="primary-mobile-navigation"
         aria-label="Mobile navigation"
         hidden={!mobileMenuOpen}
-        className="absolute inset-x-0 top-full max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain border-y border-archive-border bg-background/95 px-5 py-3 backdrop-blur-md sm:px-10 lg:hidden"
+        className="archive-gutter absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain border-y border-archive-border bg-background/95 py-3 backdrop-blur-md sm:max-h-[calc(100svh-6rem)] lg:hidden"
       >
-        <div className="mx-auto max-w-[1800px]">
+        <div className="archive-shell">
           {mobileLinks.map((link) => {
             const isActive = isActiveRoute(pathname, link.href);
 

@@ -30,9 +30,9 @@ export default function WorksCatalogue({ works }: { works: WorkSummary[] }) {
   return (
     <>
       <Navbar />
-      <main className="min-h-svh bg-background pt-24 text-foreground transition-colors duration-300">
-        <header className="px-5 sm:px-10 lg:px-12">
-          <div className="mx-auto max-w-[1800px]">
+      <main className="min-h-svh bg-background pt-20 text-foreground transition-colors duration-300 lg:pt-24">
+        <header className="archive-gutter">
+          <div className="archive-shell">
             <div className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
               <p className="mb-4 text-right font-mono text-xs tracking-[0.24em] text-archive-muted">
                 01
@@ -71,8 +71,8 @@ export default function WorksCatalogue({ works }: { works: WorkSummary[] }) {
           </div>
         </header>
 
-        <section className="px-5 pt-14 pb-20 sm:px-10 lg:px-12 lg:pt-20">
-          <div className="mx-auto max-w-[1800px]">
+        <section className="archive-gutter pt-14 pb-20 lg:pt-20">
+          <div className="archive-shell">
             <div className="flex flex-col gap-8 border-b border-archive-divider pb-8 lg:flex-row lg:items-end lg:justify-between">
               <div
                 role="group"
@@ -109,12 +109,12 @@ export default function WorksCatalogue({ works }: { works: WorkSummary[] }) {
             </div>
 
             {filteredWorks.length > 0 ? (
-              <div className="mt-10 grid grid-cols-1 border border-archive-border-strong sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-10 grid grid-cols-1 border border-archive-border-strong md:grid-cols-2 lg:grid-cols-3">
                 {filteredWorks.map((work) => (
                   <Link
                     key={work.archiveId}
                     href={`/works/${work.slug}`}
-                    className="archive-panel group flex min-w-0 min-h-[390px] flex-col border-b border-archive-border-strong px-7 py-8 sm:min-h-[420px] sm:px-8 lg:min-h-[440px] lg:px-10 lg:py-10 [&:nth-child(odd)]:border-r [&:nth-child(odd)]:lg:border-r-0 lg:[&:nth-child(3n+1)]:border-r lg:[&:nth-child(3n+2)]:border-r"
+                    className="archive-panel group flex min-w-0 min-h-[390px] flex-col border-b border-archive-border-strong px-7 py-8 md:min-h-[420px] md:px-8 md:[&:nth-child(odd)]:border-r md:[&:nth-child(even)]:border-r-0 lg:min-h-[440px] lg:px-10 lg:py-10 lg:[&:nth-child(odd)]:border-r-0 lg:[&:nth-child(3n+1)]:border-r lg:[&:nth-child(3n+2)]:border-r"
                   >
                     <p className="archive-panel-muted min-w-0 break-words text-[10px] font-medium tracking-[0.22em] text-archive-muted-strong uppercase sm:text-xs">
                       {work.categoryLabel} — {work.archiveId}

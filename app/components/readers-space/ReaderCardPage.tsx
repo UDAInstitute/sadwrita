@@ -31,7 +31,7 @@ export default function ReaderCardPage() {
   }, [router]);
 
   return (
-    <main className="reader-card-page flex min-h-svh items-center justify-center bg-background px-5 py-20 text-foreground transition-colors duration-300 sm:px-10">
+    <main className="reader-card-page archive-gutter flex min-h-svh items-center justify-center bg-background py-20 text-foreground transition-colors duration-300">
       {card ? (
         <div className="w-full max-w-[760px]">
           <h1 className="sr-only">Reader&apos;s Card</h1>

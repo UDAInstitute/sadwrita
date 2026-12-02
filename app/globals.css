@@ -12,6 +12,7 @@
   --archive-border-strong: rgb(245 245 245 / 45%);
   --archive-inverse-muted: rgb(0 0 0 / 55%);
   --archive-inverse-border: rgb(0 0 0 / 25%);
+  --archive-page-gutter: clamp(1.25rem, 4vw, 3rem);
   color-scheme: dark;
 }
 
@@ -41,8 +42,25 @@
   --color-archive-border-strong: var(--archive-border-strong);
   --color-archive-inverse-muted: var(--archive-inverse-muted);
   --color-archive-inverse-border: var(--archive-inverse-border);
+  --breakpoint-sm: 30.0625rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 80rem;
+  --breakpoint-xl: 90rem;
+  --breakpoint-2xl: 96rem;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+@layer components {
+  .archive-shell {
+    width: 100%;
+    max-width: 112.5rem;
+    margin-inline: auto;
+  }
+
+  .archive-gutter {
+    padding-inline: var(--archive-page-gutter);
+  }
 }
 
 body {
@@ -58,7 +76,13 @@ body {
 }
 
 html {
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5rem;
+}
+
+@media (min-width: 80rem) {
+  html {
+    scroll-padding-top: 6rem;
+  }
 }
 
 .archive-masthead {
@@ -71,18 +95,13 @@ html {
   transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
 }
 
-.archive-panel:hover {
-  background-color: var(--foreground);
-  color: var(--background);
-  border-color: var(--archive-inverse-border);
+.archive-panel:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
 }
 
 .archive-panel-muted {
   transition: color 240ms ease;
-}
-
-.archive-panel:hover .archive-panel-muted {
-  color: var(--archive-inverse-muted);
 }
 
 #article-prose > p:first-of-type {
@@ -102,8 +121,20 @@ html {
   transition: border-color 240ms ease;
 }
 
-.archive-panel:hover .archive-panel-border {
-  border-color: var(--archive-inverse-border);
+@media (hover: hover) and (pointer: fine) {
+  .archive-panel:hover {
+    background-color: var(--foreground);
+    color: var(--background);
+    border-color: var(--archive-inverse-border);
+  }
+
+  .archive-panel:hover .archive-panel-muted {
+    color: var(--archive-inverse-muted);
+  }
+
+  .archive-panel:hover .archive-panel-border {
+    border-color: var(--archive-inverse-border);
+  }
 }
 
 .raven-mark {

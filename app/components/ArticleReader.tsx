@@ -218,8 +218,8 @@ export default function ArticleReader({
         style={{ width: `${progress}%` }}
       />
 
-      <PersistentHeader className={`border-b ${border} px-5 sm:px-10 lg:px-12`}>
-        <nav className="mx-auto flex h-20 max-w-[1800px] items-center justify-between">
+      <PersistentHeader className={`archive-gutter border-b ${border}`}>
+        <nav className="archive-shell flex h-20 items-center justify-between">
           <Link
             href="/works"
             className="inline-flex min-h-11 items-center py-2 text-[10px] font-medium tracking-[0.22em] uppercase transition-opacity duration-200 hover:opacity-55"
@@ -230,13 +230,13 @@ export default function ArticleReader({
         </nav>
       </PersistentHeader>
 
-      <article className="px-5 sm:px-10">
+      <article className="archive-gutter">
         <header className="mx-auto max-w-[700px] pt-20 text-center sm:pt-28 lg:pt-36">
           <RavenLogo className="mx-auto h-14 w-14 object-contain sm:h-16 sm:w-16" />
           <p className={`mt-10 text-[9px] font-medium tracking-[0.24em] uppercase sm:text-[10px] ${muted}`}>
             {work.categoryLabel} — {work.archiveId}
           </p>
-          <h1 className="mt-8 text-5xl leading-[0.98] font-bold tracking-[-0.055em] sm:text-7xl lg:text-[5.5rem]">
+          <h1 className="mt-8 break-words text-[clamp(2.5rem,10vw,5.5rem)] leading-[0.98] font-bold tracking-[-0.055em]">
             {work.title}
           </h1>
           {work.subtitle && (
@@ -244,7 +244,7 @@ export default function ArticleReader({
               {work.subtitle}
             </p>
           )}
-          <div className={`mt-10 flex justify-center gap-5 border-y ${border} py-4 text-[9px] tracking-[0.18em] uppercase sm:text-[10px] ${muted}`}>
+          <div className={`mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 border-y ${border} py-4 text-[9px] tracking-[0.18em] uppercase sm:text-[10px] ${muted}`}>
             <time>{work.date}</time>
             <span aria-hidden="true">/</span>
             <span>{work.readingTime}</span>
@@ -263,7 +263,7 @@ export default function ArticleReader({
               </button>
             </aside>
 
-            <div id="article-prose" className="mx-auto max-w-[700px] font-serif text-[20px] leading-[1.82] sm:text-[22px] sm:leading-[1.78] lg:ml-auto lg:mr-0 lg:max-w-[620px]">
+            <div id="article-prose" className="mx-auto min-w-0 max-w-[700px] font-serif text-[20px] leading-[1.82] [overflow-wrap:anywhere] sm:text-[22px] sm:leading-[1.78] lg:ml-auto lg:mr-0 lg:max-w-[620px]">
               <ReactMarkdown components={markdownComponents}>
                 {work.content}
               </ReactMarkdown>
@@ -281,8 +281,8 @@ export default function ArticleReader({
         </div>
       </article>
 
-      <section className={`px-5 py-16 border-t ${border} bg-background text-foreground transition-colors duration-300 sm:px-10 lg:px-12 lg:py-24`}>
-        <div className="mx-auto max-w-[1800px]">
+      <section className={`archive-gutter border-t ${border} bg-background py-16 text-foreground transition-colors duration-300 lg:py-24`}>
+        <div className="archive-shell">
           <header className="mb-10 flex items-end justify-between">
             <h2 className="text-4xl leading-none font-bold tracking-[-0.055em] sm:text-6xl">
               From the Archive
@@ -313,7 +313,7 @@ export default function ArticleReader({
         </div>
       </section>
 
-      <div className="bg-background px-5 text-foreground transition-colors duration-300 sm:px-10">
+      <div className="archive-gutter bg-background text-foreground transition-colors duration-300">
         <div className="ml-0 mr-auto max-w-[1200px] lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(220px,260px)] lg:gap-8 xl:gap-[43px]">
           <footer className={`mx-auto mt-20 w-full max-w-[700px] border-t ${border} py-12 text-left sm:mt-24 sm:py-16 lg:ml-auto lg:mr-0 lg:max-w-[620px]`}>
             <span className="text-xl" aria-hidden="true">◈</span>

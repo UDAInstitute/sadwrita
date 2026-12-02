@@ -18,7 +18,7 @@ export default function ReaderCard({
   return (
     <article
       aria-label="SADWRITA Reader's Card"
-      className={`reader-card-paper flex min-h-[320px] w-full max-w-[760px] flex-col border border-archive-border-strong bg-background p-6 text-left text-foreground sm:aspect-[1.586/1] sm:min-h-0 sm:p-10 ${className}`}
+      className={`reader-card-paper flex min-h-[320px] w-full max-w-[760px] flex-col border border-archive-border-strong bg-background p-6 text-left text-foreground md:aspect-[1.586/1] md:min-h-[24rem] md:p-10 ${className}`}
     >
       <header className="flex items-start justify-between gap-6 border-b border-archive-border pb-5 sm:pb-7">
         <div>

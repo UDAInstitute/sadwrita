@@ -49,8 +49,8 @@ export default function ReaderSpaceGateway() {
   return (
     <>
       <Navbar />
-      <main className="min-h-svh bg-background pt-24 text-foreground transition-colors duration-300">
-        <section className="mx-auto flex min-h-[calc(100svh-6rem)] max-w-[1100px] flex-col items-center px-5 pt-10 pb-16 text-center sm:px-10 sm:pt-12 sm:pb-20">
+      <main className="min-h-svh bg-background pt-20 text-foreground transition-colors duration-300 lg:pt-24">
+        <section className="archive-gutter mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1100px] flex-col items-center pt-10 pb-16 text-center sm:pt-12 sm:pb-20 lg:min-h-[calc(100svh-6rem)]">
           <p className="text-[9px] font-medium tracking-[0.28em] text-archive-muted-strong uppercase sm:text-[10px]">
             SADWRITA / READER&apos;S SPACE
           </p>

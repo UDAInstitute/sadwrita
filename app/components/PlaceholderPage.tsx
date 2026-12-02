@@ -14,8 +14,8 @@ export default function PlaceholderPage({
   return (
     <>
       <Navbar />
-      <main className="min-h-svh bg-background px-5 pt-24 pb-8 text-foreground transition-colors duration-300 sm:px-10 lg:px-12">
-        <section className="mx-auto flex max-w-[1800px] flex-col justify-between pt-16 sm:pt-24 lg:min-h-[72svh] lg:pt-28">
+      <main className="archive-gutter min-h-svh bg-background pt-20 pb-8 text-foreground transition-colors duration-300 lg:pt-24">
+        <section className="archive-shell flex flex-col justify-between pt-16 sm:pt-24 lg:min-h-[72svh] lg:pt-28">
           <div>
             <p className="mb-6 font-mono text-xs tracking-[0.24em] text-archive-muted">
               {number}

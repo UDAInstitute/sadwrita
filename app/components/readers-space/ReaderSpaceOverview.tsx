@@ -409,25 +409,25 @@ export default function ReaderSpaceOverview({
   return (
     <>
       <Navbar />
-      <main className="min-h-svh bg-background pt-20 text-foreground transition-colors duration-300">
+      <main className="min-h-svh bg-background pt-20 text-foreground transition-colors duration-300 lg:pt-24">
         {isLoading ? (
           <p
             aria-live="polite"
-            className="px-5 py-20 text-center font-mono text-[11px] text-archive-muted sm:px-10"
+            className="archive-gutter py-20 text-center font-mono text-[11px] text-archive-muted"
           >
             Opening your Reader&apos;s Space…
           </p>
         ) : pageError ? (
           <p
             role="alert"
-            className="mx-auto max-w-xl px-5 py-20 text-center font-mono text-[11px] leading-relaxed text-archive-muted sm:px-10"
+            className="archive-gutter mx-auto max-w-xl py-20 text-center font-mono text-[11px] leading-relaxed text-archive-muted"
           >
             {pageError}
           </p>
         ) : card ? (
           <>
-            <header className="px-5 pt-12 pb-12 sm:px-10 sm:pt-16 lg:px-12 lg:pt-20">
-              <div className="mx-auto max-w-[1800px]">
+            <header className="archive-gutter pt-12 pb-12 sm:pt-16 lg:pt-20">
+              <div className="archive-shell">
                 <p className="text-[9px] font-medium tracking-[0.26em] text-archive-muted uppercase sm:text-[10px]">
                   SADWRITA / READER&apos;S SPACE — PRIVATE
                 </p>
@@ -454,9 +454,9 @@ export default function ReaderSpaceOverview({
 
             <nav
               aria-label="Reader's Space sections"
-              className="sticky top-20 z-40 overflow-x-auto border-y border-archive-border bg-background/90 backdrop-blur-md"
+              className="sticky top-20 z-40 overflow-x-auto border-y border-archive-border bg-background/90 backdrop-blur-md lg:top-24"
             >
-              <div className="mx-auto flex min-w-max max-w-[1800px] gap-7 px-5 py-4 sm:gap-9 sm:px-10 lg:px-12">
+              <div className="archive-shell archive-gutter flex min-w-max gap-7 py-4 sm:gap-9">
                 {[
                   ["Overview", "#overview"],
                   ["Active Readings", "#active-readings"],
@@ -479,7 +479,7 @@ export default function ReaderSpaceOverview({
               </div>
             </nav>
 
-            <div className="mx-auto max-w-[1800px] px-5 sm:px-10 lg:px-12">
+            <div className="archive-shell archive-gutter">
               {dataError && (
                 <p
                   role="alert"

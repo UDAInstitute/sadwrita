@@ -8,9 +8,9 @@ export default function FeaturedWorks() {
     <section
       id="works"
       aria-labelledby="featured-works-heading"
-      className="featured-works-section px-5 py-20 transition-colors duration-300 sm:px-10 sm:py-24 lg:min-h-svh lg:px-12 lg:py-28"
+      className="featured-works-section archive-gutter py-16 transition-colors duration-300 sm:py-24 lg:min-h-svh lg:py-28"
     >
-      <div className="mx-auto max-w-[1800px]">
+      <div className="archive-shell">
         <header className="flex flex-col items-start gap-8 sm:flex-row sm:justify-between">
           <h2
             id="featured-works-heading"
@@ -28,7 +28,7 @@ export default function FeaturedWorks() {
           </Link>
         </header>
 
-        <div className="mt-16 grid grid-cols-1 border border-black/35 bg-transparent sm:mt-20 md:grid-cols-3 lg:mt-24">
+        <div className="mt-12 grid grid-cols-1 border border-black/35 bg-transparent sm:mt-20 md:grid-cols-2 lg:mt-24 lg:grid-cols-3">
           {works.map((work) => (
             <Link
               key={work.archiveId}
@@ -37,7 +37,7 @@ export default function FeaturedWorks() {
             >
               <article
                 className="
-                  flex min-h-[350px] min-w-0 flex-col
+                  flex min-h-[300px] min-w-0 flex-col
                   border-b border-white/30 bg-black
                   px-7 py-8 text-white
                   transition-colors duration-300
@@ -45,12 +45,16 @@ export default function FeaturedWorks() {
                   hover:bg-white
                   hover:text-black
                   last:border-b-0
-                  md:min-h-[330px]
-                  md:border-r
-                  md:border-b-0
-                  md:px-7
+                  md:min-h-[320px]
+                  md:[&:nth-child(odd)]:border-r
+                  md:[&:nth-child(even)]:border-r-0
                   md:last:border-r-0
                   lg:min-h-[350px]
+                  lg:border-r
+                  lg:border-b-0
+                  lg:[&:nth-child(3n)]:border-r-0
+                  lg:last:border-r-0
+                  md:px-7
                   lg:px-8
                   lg:py-9
                 "

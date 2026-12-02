@@ -99,8 +99,8 @@ export default function ReaderCardRequest() {
   return (
     <>
       <Navbar />
-      <main className="min-h-svh bg-background pt-24 text-foreground transition-colors duration-300">
-        <section className="mx-auto flex min-h-[calc(100svh-6rem)] max-w-[900px] flex-col items-center px-5 pt-14 pb-16 text-center sm:px-10 sm:pt-16 sm:pb-20">
+      <main className="min-h-svh bg-background pt-20 text-foreground transition-colors duration-300 lg:pt-24">
+        <section className="archive-gutter mx-auto flex min-h-[calc(100svh-5rem)] max-w-[900px] flex-col items-center pt-14 pb-16 text-center sm:pt-16 sm:pb-20 lg:min-h-[calc(100svh-6rem)]">
           <RavenLogo className="h-14 w-14 object-contain" />
           <p className="mt-14 text-[9px] font-medium tracking-[0.28em] text-archive-muted-strong uppercase sm:mt-[66px] sm:text-[10px]">
             SADWRITA / READER&apos;S SPACE
