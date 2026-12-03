@@ -5,7 +5,7 @@ const archiveEntries = [
   { number: "02", label: "Books", href: "/books" },
   { number: "03", label: "Archive", href: "/archive" },
   { number: "04", label: "Reader's Space", href: "/readers-space" },
-  { number: "05", label: "Manifesto", href: "/manifesto" },
+  { number: "05", label: "Studio", href: "/studio" },
 ];
 
 export default function ArchiveGrid() {

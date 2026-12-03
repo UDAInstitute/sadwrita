@@ -17,7 +17,7 @@ const primaryLinks = [
 ];
 
 const secondaryLinks = [
-  { label: "Manifesto", href: "/manifesto" },
+  { label: "Studio", href: "/studio" },
   readerSpaceLink,
   { label: "About", href: "/about" },
 ];

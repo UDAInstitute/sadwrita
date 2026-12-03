@@ -1,11 +1,5 @@
-import PlaceholderPage from "../components/PlaceholderPage";
+import { redirect } from "next/navigation";
 
 export default function ManifestoPage() {
-  return (
-    <PlaceholderPage
-      number="05"
-      title="Manifesto"
-      description="The principles guiding Sadwrita as a literary archive and publishing imprint."
-    />
-  );
+  redirect("/studio#working-principles");
 }
