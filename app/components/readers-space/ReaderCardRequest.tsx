@@ -102,22 +102,22 @@ export default function ReaderCardRequest() {
       <main className="min-h-svh bg-background pt-20 text-foreground transition-colors duration-300 lg:pt-24">
         <section className="archive-gutter mx-auto flex min-h-[calc(100svh-5rem)] max-w-[900px] flex-col items-center pt-14 pb-16 text-center sm:pt-16 sm:pb-20 lg:min-h-[calc(100svh-6rem)]">
           <RavenLogo className="h-14 w-14 object-contain" />
-          <p className="mt-14 text-[9px] font-medium tracking-[0.28em] text-archive-muted-strong uppercase sm:mt-[66px] sm:text-[10px]">
+          <p className="type-metadata mt-14 font-medium text-archive-muted-strong uppercase sm:mt-[66px]">
             SADWRITA / READER&apos;S SPACE
           </p>
-          <h1 className="mt-7 text-5xl leading-[0.94] font-bold tracking-[-0.06em] sm:mt-9 sm:text-7xl lg:text-[5rem]">
+          <h1 className="type-display mt-7 sm:mt-9">
             Reader&apos;s Space
           </h1>
-          <p className="mt-8 font-serif text-xl leading-relaxed text-archive-muted-strong italic sm:text-2xl">
+          <p className="type-lead mt-8 font-serif text-archive-muted-strong italic">
             A personal place within the archive.
           </p>
 
           {issuedCard ? (
             <div className="mt-16 flex flex-col items-center">
-              <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
+              <h2 className="type-list-title font-semibold">
                 Reader&apos;s Card Issued
               </h2>
-              <p className="mt-5 font-serif text-lg text-archive-muted-strong sm:text-xl">
+              <p className="type-copy mt-5 font-serif text-archive-muted-strong">
                 Welcome to the Archive.
               </p>
               <div className="mt-10 flex flex-col items-center gap-8 sm:flex-row sm:gap-10">
@@ -137,7 +137,7 @@ export default function ReaderCardRequest() {
             </div>
           ) : (
             <>
-              <p className="mt-16 font-serif text-base leading-relaxed sm:mt-[68px] sm:text-lg">
+              <p className="type-copy mt-16 font-serif sm:mt-[68px]">
                 Enter your email to receive your Reader&apos;s Card.
               </p>
               <form
@@ -156,7 +156,7 @@ export default function ReaderCardRequest() {
                   />
                 </label>
                 <details className="mt-1 w-full">
-                  <summary className="flex min-h-11 cursor-pointer items-center justify-center list-none font-mono text-[10px] tracking-[0.16em] text-archive-muted transition-opacity hover:opacity-65">
+                  <summary className="type-metadata flex min-h-11 cursor-pointer items-center justify-center list-none font-mono text-archive-muted transition-opacity hover:opacity-65">
                     Name (optional)
                   </summary>
                   <label className="mt-3 block w-full">

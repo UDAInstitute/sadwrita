@@ -80,7 +80,7 @@ const projects = [
 
 function SectionLabel({ number, title }: { number: string; title: string }) {
   return (
-    <p className="mb-8 flex items-center gap-4 font-mono text-[9px] tracking-[0.22em] text-archive-muted uppercase sm:mb-10 sm:text-[10px]">
+    <p className="type-metadata mb-8 flex items-center gap-4 font-mono text-archive-muted uppercase sm:mb-10">
       <span>{number}</span>
       <span aria-hidden="true" className="h-px w-8 bg-archive-divider" />
       <span>{title}</span>
@@ -103,7 +103,7 @@ export default function StudioPage() {
               <div className="grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)] lg:items-end lg:gap-16">
                 <h1
                   id="studio-heading"
-                  className="text-[clamp(2.1rem,7.5vw,9rem)] leading-[0.84] font-bold tracking-[-0.075em]"
+                  className="type-display"
                 >
                   <span className="block">Stories are</span>
                   <span className="block">constructed long</span>
@@ -111,11 +111,11 @@ export default function StudioPage() {
                   <span className="block">written.</span>
                 </h1>
                 <div className="max-w-md border-l border-archive-border pl-5 sm:pl-7 lg:mb-2">
-                  <p className="font-serif text-xl leading-[1.55] sm:text-2xl">
+                  <p className="type-lead font-serif">
                     SADWRITA is a literary imprint, a screenwriting practice,
                     and a narrative development studio.
                   </p>
-                  <p className="mt-7 font-serif text-base leading-[1.75] text-archive-muted-strong sm:mt-9 sm:text-lg">
+                  <p className="type-copy mt-7 font-serif text-archive-muted-strong sm:mt-9">
                     Develop books, screenplays, essays, and narrative worlds.
                   </p>
                 </div>
@@ -124,17 +124,17 @@ export default function StudioPage() {
 
             <section
               aria-labelledby="practice-heading"
-              className="border-b border-archive-border-strong py-16 sm:py-24 lg:py-32"
+              className="archive-section-space border-b border-archive-border-strong"
             >
               <SectionLabel number="SECTION 02" title="THE WORK" />
               <header className="mb-10 flex flex-col gap-3 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
                 <h2
                   id="practice-heading"
-                  className="text-5xl leading-[0.9] font-bold tracking-[-0.06em] sm:text-7xl lg:text-8xl"
+                  className="type-practice-heading"
                 >
                   Practice
                 </h2>
-                <p className="font-mono text-[10px] tracking-[0.2em] text-archive-muted uppercase sm:pb-2 sm:text-xs">
+                <p className="type-metadata font-mono text-archive-muted uppercase sm:pb-2">
                   Four Disciplines
                 </p>
               </header>
@@ -147,7 +147,7 @@ export default function StudioPage() {
                     <span className="font-mono text-xs tracking-[0.18em] text-archive-muted">
                       {discipline.number}
                     </span>
-                    <h3 className="mt-14 max-w-[14ch] text-[clamp(1.75rem,4vw,3.5rem)] leading-[0.98] font-semibold tracking-[-0.05em]">
+                    <h3 className="type-card-heading mt-14 max-w-[14ch]">
                       {discipline.title}
                     </h3>
                   </article>
@@ -157,13 +157,13 @@ export default function StudioPage() {
 
             <section
               aria-labelledby="capabilities-heading"
-              className="border-b border-archive-border-strong py-16 sm:py-24 lg:py-32"
+              className="archive-section-space border-b border-archive-border-strong"
             >
               <SectionLabel number="SECTION 03" title="FORMS OF ATTENTION" />
               <header className="mb-10 sm:mb-14">
                 <h2
                   id="capabilities-heading"
-                  className="max-w-4xl text-[clamp(3rem,8vw,7.5rem)] leading-[0.88] font-bold tracking-[-0.07em]"
+                  className="type-section-heading max-w-4xl"
                 >
                   Selected Capabilities
                 </h2>
@@ -177,7 +177,7 @@ export default function StudioPage() {
                     <span className="font-mono text-[9px] tracking-[0.16em] text-archive-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="break-words text-sm leading-snug tracking-[-0.02em] sm:text-base">
+                    <span className="type-copy break-words tracking-[-0.02em]">
                       {capability}
                     </span>
                   </li>
@@ -188,13 +188,13 @@ export default function StudioPage() {
             <section
               id="working-principles"
               aria-labelledby="principles-heading"
-              className="scroll-mt-24 border-b border-archive-border-strong py-16 sm:scroll-mt-28 sm:py-24 lg:scroll-mt-32 lg:py-32"
+              className="archive-section-space scroll-mt-24 border-b border-archive-border-strong sm:scroll-mt-28 lg:scroll-mt-32"
             >
               <SectionLabel number="SECTION 04" title="WORKING PRINCIPLES" />
               <header className="mb-10 sm:mb-14">
                 <h2
                   id="principles-heading"
-                  className="text-[clamp(3rem,8vw,7.5rem)] leading-[0.88] font-bold tracking-[-0.07em]"
+                  className="type-section-heading"
                 >
                   Working Principles
                 </h2>
@@ -212,7 +212,7 @@ export default function StudioPage() {
                       <h3 className="text-2xl leading-tight font-medium tracking-[-0.04em] sm:text-3xl lg:text-4xl">
                         {principle.title}
                       </h3>
-                      <p className="mt-4 max-w-3xl font-serif text-base leading-[1.7] text-archive-muted-strong sm:mt-5 sm:text-lg">
+                      <p className="type-copy mt-4 max-w-3xl font-serif text-archive-muted-strong sm:mt-5">
                         {principle.description}
                       </p>
                     </div>
@@ -223,19 +223,19 @@ export default function StudioPage() {
 
             <section
               aria-labelledby="development-heading"
-              className="border-b border-archive-border-strong py-16 sm:py-24 lg:py-32"
+              className="archive-section-space border-b border-archive-border-strong"
             >
               <SectionLabel number="SECTION 05" title="IN PROGRESS" />
               <header className="mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
                 <h2
                   id="development-heading"
-                  className="text-[clamp(3rem,8vw,7.5rem)] leading-[0.88] font-bold tracking-[-0.07em]"
+                  className="type-section-heading"
                 >
                   Current Development
                 </h2>
                 <Link
                   href="/books"
-                  className="inline-flex min-h-11 w-fit items-center border-b border-archive-border-strong pb-2 text-[10px] tracking-[0.2em] uppercase transition-opacity hover:opacity-60 sm:text-xs"
+                  className="type-metadata inline-flex min-h-11 w-fit items-center border-b border-archive-border-strong pb-2 uppercase transition-opacity hover:opacity-60"
                 >
                   View the Imprint <span className="ml-3" aria-hidden="true">→</span>
                 </Link>
@@ -246,7 +246,7 @@ export default function StudioPage() {
                     key={project.archiveId}
                     className="flex min-h-60 min-w-0 flex-col border-r border-b border-archive-border-strong p-6 sm:min-h-64 sm:p-8 lg:min-h-80 lg:p-10"
                   >
-                    <p className="font-mono text-[10px] tracking-[0.2em] text-archive-muted">
+                    <p className="type-metadata font-mono text-archive-muted">
                       {project.archiveId}
                     </p>
                     <h3 className="mt-10 max-w-[16ch] text-3xl leading-[1.02] font-semibold tracking-[-0.05em] sm:mt-14 sm:text-4xl">
@@ -262,37 +262,37 @@ export default function StudioPage() {
 
             <section
               aria-labelledby="conversation-heading"
-              className="py-16 sm:py-24 lg:py-32"
+              className="archive-section-space"
             >
               <SectionLabel number="SECTION 06" title="BEGIN A CONVERSATION" />
               <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] lg:gap-20">
                 <div>
                   <h2
                     id="conversation-heading"
-                    className="max-w-4xl text-[clamp(3rem,8vw,7.5rem)] leading-[0.88] font-bold tracking-[-0.07em]"
+                    className="type-section-heading max-w-4xl"
                   >
                     Tell me what you are trying to build.
                   </h2>
-                  <p className="mt-8 font-serif text-lg leading-relaxed text-archive-muted-strong sm:mt-10 sm:text-xl">
+                  <p className="type-lead mt-8 font-serif text-archive-muted-strong sm:mt-10">
                     For books, screenplays, and long-form collaborations.
                   </p>
                 </div>
                 <div className="border-l border-archive-border pl-5 sm:pl-7 lg:mt-3">
-                  <p className="max-w-md font-serif text-base leading-[1.8] text-archive-muted-strong sm:text-lg">
+                  <p className="type-copy max-w-md font-serif text-archive-muted-strong">
                     Explain the work,
                     <br />
                     who it is for,
                     <br />
                     and where it stands.
                   </p>
-                  <p className="mt-7 max-w-md font-serif text-base leading-[1.8] text-archive-muted-strong sm:mt-9 sm:text-lg">
+                  <p className="type-copy mt-7 max-w-md font-serif text-archive-muted-strong sm:mt-9">
                     If it is serious,
                     <br />
                     we will find the shape of it together.
                   </p>
                   <a
                     href="mailto:studio@sadwrita.com"
-                    className="mt-10 inline-flex min-h-11 max-w-full items-center break-all border-b border-archive-border-strong pb-2 font-mono text-sm tracking-[0.08em] underline-offset-4 transition-opacity hover:opacity-60 sm:mt-12 sm:text-base"
+                    className="type-copy mt-10 inline-flex min-h-11 max-w-full items-center break-all border-b border-archive-border-strong pb-2 font-mono tracking-[0.08em] underline-offset-4 transition-opacity hover:opacity-60 sm:mt-12"
                   >
                     studio@sadwrita.com
                   </a>

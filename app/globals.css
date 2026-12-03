@@ -13,6 +13,13 @@
   --archive-inverse-muted: rgb(0 0 0 / 55%);
   --archive-inverse-border: rgb(0 0 0 / 25%);
   --archive-page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --type-display-size: clamp(2.1rem, 7.5vw, 9rem);
+  --type-section-size: clamp(3rem, 8vw, 7.5rem);
+  --type-card-size: clamp(1.75rem, 4vw, 3.5rem);
+  --type-copy-size: 1rem;
+  --type-lead-size: 1.25rem;
+  --type-metadata-size: 0.5625rem;
+  --archive-section-space: 4rem;
   color-scheme: dark;
 }
 
@@ -60,6 +67,211 @@
 
   .archive-gutter {
     padding-inline: var(--archive-page-gutter);
+  }
+
+  .type-display {
+    font-size: var(--type-display-size);
+    font-weight: 700;
+    line-height: 0.84;
+    letter-spacing: -0.075em;
+  }
+
+  .type-wordmark {
+    font-size: clamp(3.2rem, 14vw, 13rem);
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.075em;
+  }
+
+  .type-section-heading {
+    font-size: var(--type-section-size);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.07em;
+  }
+
+  .type-practice-heading {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .type-card-heading {
+    font-size: var(--type-card-size);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+
+  .type-book-cover {
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .type-card-label {
+    font-size: 0.875rem;
+    line-height: 1.375;
+    letter-spacing: -0.02em;
+  }
+
+  .type-index-link {
+    font-size: clamp(2.5rem, 12vw, 3rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .type-work-heading {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .type-list-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+
+  .type-reader-entry {
+    font-size: 1.125rem;
+    line-height: 1.375;
+  }
+
+  .type-stat-compact {
+    font-size: 1.875rem;
+    line-height: 1.25;
+  }
+
+  .type-welcome-heading {
+    font-size: 1.875rem;
+    font-weight: 400;
+    line-height: 1.25;
+    font-style: italic;
+  }
+
+  .type-subsection-heading {
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.045em;
+  }
+
+  .type-stat {
+    font-size: clamp(2.5rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .type-lead {
+    font-size: var(--type-lead-size);
+    line-height: 1.55;
+  }
+
+  .type-intro {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .type-copy {
+    font-size: var(--type-copy-size);
+    line-height: 1.7;
+  }
+
+  .type-metadata {
+    font-size: var(--type-metadata-size);
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+  }
+
+  .type-kicker {
+    font-size: 0.5625rem;
+    line-height: 1.625;
+    letter-spacing: 0.28em;
+  }
+
+  .archive-section-space {
+    padding-block: var(--archive-section-space);
+  }
+}
+
+@media (min-width: 30.0625rem) {
+  :root {
+    --type-copy-size: 1.125rem;
+    --type-lead-size: 1.5rem;
+    --type-metadata-size: 0.625rem;
+    --archive-section-space: 6rem;
+  }
+
+  .type-intro {
+    font-size: 1.25rem;
+  }
+
+  .type-kicker {
+    font-size: 0.6875rem;
+    letter-spacing: 0.34em;
+  }
+
+  .type-practice-heading {
+    font-size: 4.5rem;
+  }
+
+  .type-work-heading,
+  .type-subsection-heading,
+  .type-welcome-heading {
+    font-size: 2.25rem;
+  }
+
+  .type-list-title {
+    font-size: 1.875rem;
+  }
+
+  .type-reader-entry {
+    font-size: 1.25rem;
+  }
+
+  .type-stat-compact {
+    font-size: 2.25rem;
+  }
+
+  .type-card-label {
+    font-size: 1rem;
+  }
+
+  .type-index-link {
+    font-size: clamp(2.75rem, 7vw, 3.5rem);
+  }
+}
+
+@media (min-width: 80rem) {
+  .type-index-link {
+    font-size: clamp(1.25rem, 2vw, 2rem);
+  }
+}
+
+@media (min-width: 90rem) {
+  .type-index-link {
+    font-size: clamp(1.5rem, 2vw, 2.25rem);
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --archive-section-space: 8rem;
+  }
+
+  .type-practice-heading {
+    font-size: 6rem;
+  }
+
+  .type-intro {
+    font-size: 1.5rem;
   }
 }
 

@@ -51,20 +51,20 @@ export default function ReaderSpaceGateway() {
       <Navbar />
       <main className="min-h-svh bg-background pt-20 text-foreground transition-colors duration-300 lg:pt-24">
         <section className="archive-gutter mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1100px] flex-col items-center pt-10 pb-16 text-center sm:pt-12 sm:pb-20 lg:min-h-[calc(100svh-6rem)]">
-          <p className="text-[9px] font-medium tracking-[0.28em] text-archive-muted-strong uppercase sm:text-[10px]">
+          <p className="type-metadata font-medium text-archive-muted-strong uppercase">
             SADWRITA / READER&apos;S SPACE
           </p>
-          <h1 className="mt-7 text-5xl leading-[0.94] font-bold tracking-[-0.06em] sm:text-7xl lg:text-[5.5rem]">
+          <h1 className="type-display mt-7">
             Reader&apos;s Space
           </h1>
-          <p className="mt-6 font-serif text-xl leading-relaxed text-archive-muted-strong italic sm:text-2xl">
+          <p className="type-lead mt-6 font-serif text-archive-muted-strong italic">
             A personal place within the archive.
           </p>
-          <p className="mt-5 font-mono text-[10px] tracking-[0.12em] text-archive-muted">
+          <p className="type-metadata mt-5 font-mono text-archive-muted">
             A Reader&apos;s Card grants entry to the archive.
           </p>
 
-          <ul className="mt-8 space-y-4 font-serif text-lg leading-[1.6] sm:mt-10">
+          <ul className="type-copy mt-8 space-y-4 font-serif sm:mt-10">
             <li>Save writings.</li>
             <li>Collect passages.</li>
             <li>Keep notes.</li>

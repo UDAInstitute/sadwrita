@@ -133,16 +133,16 @@ export default function BooksPage() {
         <section className="border-b border-current/15 pb-10 sm:pb-14">
           <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
             <div>
-              <p className="text-[10px] tracking-[0.3em] uppercase opacity-60">
+              <p className="type-metadata text-archive-muted-strong uppercase">
                 SADWRITA / 02 — IMPRINT
               </p>
-              <h1 className="mt-8 text-[clamp(4rem,20vw,12rem)] leading-[0.78] font-black tracking-[-0.08em]">
+              <h1 className="type-display mt-8">
                 Books
               </h1>
             </div>
 
             <div className="flex items-end">
-              <p className="max-w-xl font-serif text-lg leading-relaxed opacity-80 lg:text-[1.65rem]">
+              <p className="type-lead max-w-xl font-serif text-archive-muted-strong">
                 Books are sacred here — not products,
                 not content. Witness the construction
                 of a larger literary project, volume
@@ -163,7 +163,7 @@ export default function BooksPage() {
               type="button"
               onClick={() => setActiveFilter(filter.value)}
               aria-pressed={activeFilter === filter.value}
-              className={`flex min-h-12 min-w-0 items-center justify-center border-r border-b border-current/20 px-2 py-3 text-center text-[9px] tracking-[0.2em] uppercase transition-colors duration-200 sm:text-[10px] ${
+              className={`type-metadata flex min-h-12 min-w-0 items-center justify-center border-r border-b border-current/20 px-2 py-3 text-center uppercase transition-colors duration-200 ${
                 activeFilter === filter.value
                   ? "bg-current text-background"
                   : "hover:bg-foreground/10"
@@ -176,13 +176,13 @@ export default function BooksPage() {
 
         {filteredBooks.length === 0 ? (
           <section className="mt-16 border border-current/15 px-5 py-16 text-center sm:mt-24 sm:px-8 sm:py-24">
-            <p className="text-[10px] tracking-[0.28em] uppercase opacity-50">
+            <p className="type-metadata text-archive-muted uppercase">
               No Books Available
             </p>
-            <h2 className="mt-6 text-3xl font-black tracking-[-0.04em]">
+            <h2 className="type-work-heading mt-6">
               Nothing Here Yet
             </h2>
-            <p className="mx-auto mt-6 max-w-xl font-serif text-lg leading-relaxed opacity-70">
+            <p className="type-copy mx-auto mt-6 max-w-xl font-serif text-archive-muted-strong">
               There are currently no books in this stage
               of development. Explore another category
               or return later.
@@ -215,10 +215,10 @@ export default function BooksPage() {
                           : "group-hover:opacity-0"
                       }`}
                     >
-                      <span className="block text-[10px] tracking-[0.24em] uppercase opacity-50">
+                      <span className="type-metadata block uppercase opacity-50">
                         {book.archiveId}
                       </span>
-                      <span className="absolute right-6 bottom-6 left-6 block text-[clamp(2rem,7vw,3rem)] leading-[0.95] font-black tracking-[-0.05em] sm:right-8 sm:bottom-8 sm:left-8">
+                      <span className="type-book-cover absolute right-6 bottom-6 left-6 block sm:right-8 sm:bottom-8 sm:left-8">
                         {book.title}
                       </span>
                     </span>
@@ -231,7 +231,7 @@ export default function BooksPage() {
                           : "pointer-events-none opacity-0 group-hover:opacity-100"
                       }`}
                     >
-                      <span className="block text-[10px] tracking-[0.24em] uppercase opacity-50">
+                      <span className="type-metadata block uppercase opacity-50">
                         Chapter Index
                       </span>
                       <span className="mt-6 block space-y-3 sm:mt-8 sm:space-y-4">
@@ -240,7 +240,7 @@ export default function BooksPage() {
                             <span className="w-7 shrink-0 text-sm opacity-40">
                               {String(index + 1).padStart(2, "0")}
                             </span>
-                            <span className="min-w-0 break-words text-[clamp(1rem,4vw,1.5rem)] leading-tight tracking-[-0.03em]">
+                            <span className="type-copy min-w-0 break-words tracking-[-0.03em]">
                               {chapter}
                             </span>
                           </span>
@@ -250,16 +250,16 @@ export default function BooksPage() {
                   </button>
 
                   <div className="mt-6 sm:mt-8">
-                    <p className="text-[10px] tracking-[0.28em] uppercase opacity-60">
+                    <p className="type-metadata text-archive-muted-strong uppercase">
                       [STATUS: {book.status.toUpperCase()}]
                     </p>
-                    <h2 className="mt-4 break-words text-3xl font-black tracking-[-0.05em]">
+                    <h2 className="type-work-heading mt-4 break-words">
                       {book.title}
                     </h2>
-                    <p className="mt-5 max-w-2xl font-serif text-lg leading-[1.8] opacity-80">
+                    <p className="type-copy mt-5 max-w-2xl font-serif text-archive-muted-strong">
                       {book.description}
                     </p>
-                    <p className="mt-6 text-[10px] tracking-[0.2em] uppercase opacity-50">
+                    <p className="type-metadata mt-6 text-archive-muted uppercase">
                       {book.chapters.length} Chapters — Select Cover to View Index
                     </p>
                     <button
@@ -267,7 +267,7 @@ export default function BooksPage() {
                       disabled={!followingLoaded}
                       aria-pressed={followedBookIds.includes(book.archiveId)}
                       onClick={() => toggleFollowedBook(book)}
-                      className="mt-6 inline-flex min-h-11 items-center text-[11px] tracking-[0.2em] uppercase transition-opacity hover:opacity-60 disabled:cursor-wait disabled:opacity-50 sm:mt-8"
+                      className="type-metadata mt-6 inline-flex min-h-11 items-center uppercase transition-opacity hover:opacity-60 disabled:cursor-wait disabled:opacity-50 sm:mt-8"
                     >
                       {followedBookIds.includes(book.archiveId)
                         ? "✦ Unfollow This Book"
@@ -276,7 +276,7 @@ export default function BooksPage() {
                     {followedBookIds.includes(book.archiveId) && (
                       <Link
                         href="/readers-space/overview#following"
-                        className="ml-5 inline-flex min-h-11 items-center text-[10px] tracking-[0.18em] text-archive-muted underline underline-offset-4 transition-opacity hover:opacity-60"
+                        className="type-metadata ml-5 inline-flex min-h-11 items-center text-archive-muted underline underline-offset-4 transition-opacity hover:opacity-60"
                       >
                         View in Reader&apos;s Space
                       </Link>

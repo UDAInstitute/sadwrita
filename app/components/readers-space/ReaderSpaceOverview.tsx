@@ -136,11 +136,11 @@ function SectionHeading({
 }) {
   return (
     <header className="mb-7 flex items-end justify-between gap-5 border-b border-archive-border pb-5">
-      <h2 className="text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl">
+      <h2 className="type-subsection-heading">
         {title}
       </h2>
       {count !== undefined && (
-        <span className="pb-1 font-mono text-[10px] tracking-[0.16em] text-archive-muted">
+        <span className="type-metadata pb-1 font-mono text-archive-muted">
           {String(count).padStart(2, "0")}
         </span>
       )}
@@ -158,17 +158,17 @@ function ReadingRecordRow({
   return (
     <article className="grid gap-5 border-b border-archive-border py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
       <div className="min-w-0">
-        <p className="text-[9px] tracking-[0.18em] text-archive-muted uppercase">
+        <p className="type-metadata text-archive-muted uppercase">
           {record.category} <span aria-hidden="true">/</span>{" "}
           {record.archiveId}
         </p>
         <Link
           href={`/works/${record.slug}`}
-          className="mt-3 inline-block max-w-full text-2xl leading-tight font-medium tracking-[-0.035em] hover:opacity-60 sm:text-3xl"
+          className="type-list-title mt-3 inline-block max-w-full hover:opacity-60"
         >
           {record.title}
         </Link>
-        <p className="mt-3 text-[10px] tracking-[0.12em] text-archive-muted uppercase">
+        <p className="type-metadata mt-3 text-archive-muted uppercase">
           Last opened {formatDate(record.lastOpenedAt)}
         </p>
       </div>
@@ -180,7 +180,7 @@ function ReadingRecordRow({
         )}
         <Link
           href={`/works/${record.slug}`}
-          className="inline-flex min-h-11 items-center border-b border-archive-border px-2 text-[9px] font-medium tracking-[0.18em] uppercase transition-opacity hover:opacity-55 sm:text-[10px]"
+          className="type-metadata inline-flex min-h-11 items-center border-b border-archive-border px-2 font-medium uppercase transition-opacity hover:opacity-55"
         >
           {showProgress ? "Resume Reading" : "Revisit"}
         </Link>
@@ -441,10 +441,10 @@ export default function ReaderSpaceOverview({
           <>
             <header className="archive-gutter pt-12 pb-12 sm:pt-16 lg:pt-20">
               <div className="archive-shell">
-                <p className="text-[9px] font-medium tracking-[0.26em] text-archive-muted uppercase sm:text-[10px]">
+                <p className="type-metadata font-medium text-archive-muted uppercase">
                   SADWRITA / READER&apos;S SPACE — PRIVATE
                 </p>
-                <h1 className="mt-7 text-5xl leading-[0.94] font-bold tracking-[-0.06em] sm:text-7xl lg:text-[5.5rem]">
+                <h1 className="type-display mt-7">
                   Reader&apos;s Space
                 </h1>
                 <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 border-y border-archive-border py-5 text-xs sm:text-sm">
@@ -457,7 +457,7 @@ export default function ReaderSpaceOverview({
                   </span>
                   <Link
                     href="/readers-space/card"
-                    className="inline-flex min-h-11 items-center border-b border-archive-border px-1 text-[9px] font-medium tracking-[0.18em] uppercase transition-opacity hover:opacity-55 sm:ml-auto sm:text-[10px]"
+                    className="type-metadata inline-flex min-h-11 items-center border-b border-archive-border px-1 font-medium uppercase transition-opacity hover:opacity-55 sm:ml-auto"
                   >
                     View Reader&apos;s Card
                   </Link>
@@ -484,7 +484,7 @@ export default function ReaderSpaceOverview({
                   <a
                     key={href}
                     href={href}
-                    className="shrink-0 text-[9px] font-medium tracking-[0.16em] uppercase transition-opacity hover:opacity-55 sm:text-[10px]"
+                    className="type-metadata shrink-0 font-medium uppercase transition-opacity hover:opacity-55"
                   >
                     {label}
                   </a>
@@ -507,13 +507,13 @@ export default function ReaderSpaceOverview({
                 className="scroll-mt-36 pt-14 pb-16 sm:pt-20 sm:pb-20"
               >
                 <div className="mx-auto max-w-3xl text-center">
-                  <p className="text-[9px] font-medium tracking-[0.22em] text-archive-muted uppercase">
+                  <p className="type-metadata font-medium text-archive-muted uppercase">
                     A PRIVATE ARCHIVE WITHIN THE ARCHIVE
                   </p>
-                  <h2 className="mt-5 font-serif text-3xl leading-tight italic sm:text-4xl">
+                  <h2 className="type-welcome-heading mt-5 font-serif">
                     Welcome{card.readerName ? `, ${card.readerName}` : " back"}.
                   </h2>
-                  <p className="mt-4 font-serif text-lg leading-relaxed text-archive-muted-strong">
+                  <p className="type-copy mt-4 font-serif text-archive-muted-strong">
                     Your readings, passages, and notes are kept here.
                   </p>
                 </div>
@@ -528,10 +528,10 @@ export default function ReaderSpaceOverview({
                           : ""
                       } md:border-r md:border-b-0 md:last:border-r-0`}
                     >
-                      <p className="text-[9px] tracking-[0.14em] text-archive-muted uppercase">
+                      <p className="type-metadata text-archive-muted uppercase">
                         {stat.label}
                       </p>
-                      <p className="mt-5 break-words font-serif text-3xl leading-tight tabular-nums sm:text-4xl">
+                      <p className="type-stat-compact mt-5 break-words font-serif tabular-nums">
                         {stat.value}
                       </p>
                     </div>
@@ -541,7 +541,7 @@ export default function ReaderSpaceOverview({
 
               <section
                 id="active-readings"
-                className="scroll-mt-36 border-t border-archive-border py-14 sm:py-20"
+                className="archive-section-space scroll-mt-36 border-t border-archive-border"
               >
                 <SectionHeading title="Active Readings" count={activeReadings.length} />
                 {activeReadings.length ? (
@@ -551,7 +551,7 @@ export default function ReaderSpaceOverview({
                     ))}
                   </div>
                 ) : (
-                  <p className="max-w-2xl py-4 font-serif text-xl leading-relaxed text-archive-muted-strong">
+                  <p className="type-lead max-w-2xl py-4 font-serif text-archive-muted-strong">
                     No works are currently in progress. Begin with a writing from{" "}
                     <Link href="/works" className="underline underline-offset-4">
                       the archive
@@ -563,7 +563,7 @@ export default function ReaderSpaceOverview({
 
               <section
                 id="reader-shelf"
-                className="scroll-mt-36 border-t border-archive-border py-14 sm:py-20"
+                className="archive-section-space scroll-mt-36 border-t border-archive-border"
               >
                 <SectionHeading title="Reader's Shelf" count={shelfEntries.length} />
                 <div className="grid gap-x-10 md:grid-cols-2 xl:grid-cols-5">
@@ -571,7 +571,7 @@ export default function ReaderSpaceOverview({
                     const entries = entriesByGroup[group];
                     return (
                       <div key={group} className="border-b border-archive-border py-7 xl:border-b-0">
-                        <h3 className="text-[10px] font-medium tracking-[0.18em] uppercase">
+                        <h3 className="type-metadata font-medium uppercase">
                           {group}
                         </h3>
                         {entries.length ? (
@@ -583,18 +583,18 @@ export default function ReaderSpaceOverview({
                               >
                                 <Link
                                   href={entry.href}
-                                  className="inline-flex min-h-11 items-center text-lg leading-snug font-serif hover:opacity-60"
+                                  className="type-reader-entry inline-flex min-h-11 items-center font-serif hover:opacity-60"
                                 >
                                   {entry.title}
                                 </Link>
-                                <p className="mt-2 font-mono text-[9px] tracking-[0.12em] text-archive-muted">
+                                <p className="type-metadata mt-2 font-mono text-archive-muted">
                                   {entry.archiveId}
                                 </p>
                               </li>
                             ))}
                           </ul>
                         ) : (
-                          <p className="mt-5 border-t border-archive-border pt-4 font-serif text-base italic text-archive-muted">
+                          <p className="type-copy mt-5 border-t border-archive-border pt-4 font-serif italic text-archive-muted">
                             Nothing kept here yet.
                           </p>
                         )}
@@ -606,7 +606,7 @@ export default function ReaderSpaceOverview({
 
               <section
                 id="book-of-marks"
-                className="scroll-mt-36 border-t border-archive-border py-14 sm:py-20"
+                className="archive-section-space scroll-mt-36 border-t border-archive-border"
               >
                 <SectionHeading title="Book of Marks" count={marks.length} />
                 {marks.length ? (
@@ -628,10 +628,10 @@ export default function ReaderSpaceOverview({
                           key={mark.id ?? `${mark.archiveId}-${mark.dateMarked}-${index}`}
                           className="border-b border-archive-border py-7 sm:py-9"
                         >
-                          <p className="max-w-4xl font-serif text-xl leading-[1.65] italic sm:text-2xl">
+                          <p className="type-lead max-w-4xl font-serif italic">
                             “{mark.text}”
                           </p>
-                          <footer className="mt-6 flex flex-wrap items-center justify-between gap-4 text-[9px] tracking-[0.14em] text-archive-muted uppercase">
+                          <footer className="type-metadata mt-6 flex flex-wrap items-center justify-between gap-4 text-archive-muted uppercase">
                             <span>
                               {mark.articleTitle} <span aria-hidden="true">/</span>{" "}
                               {mark.dateMarked}
@@ -657,7 +657,7 @@ export default function ReaderSpaceOverview({
                     })}
                   </div>
                 ) : (
-                  <p className="font-serif text-xl text-archive-muted-strong">
+                  <p className="type-lead font-serif text-archive-muted-strong">
                     Passages you mark while reading will be kept here.
                   </p>
                 )}
@@ -665,7 +665,7 @@ export default function ReaderSpaceOverview({
 
               <section
                 id="notes"
-                className="scroll-mt-36 border-t border-archive-border py-14 sm:py-20"
+                className="archive-section-space scroll-mt-36 border-t border-archive-border"
               >
                 <SectionHeading title="Personal Notes" count={notes.length} />
                 {notes.length ? (
@@ -679,18 +679,18 @@ export default function ReaderSpaceOverview({
                           <div>
                             <Link
                               href={`/works/${works.find((work) => work.archiveId === note.archiveId)?.slug ?? ""}`}
-                              className="inline-flex min-h-11 items-center font-serif text-xl leading-tight hover:opacity-60 sm:text-2xl"
+                              className="type-reader-entry inline-flex min-h-11 items-center font-serif hover:opacity-60"
                             >
                               {note.title}
                             </Link>
-                            <p className="mt-3 text-[9px] tracking-[0.14em] text-archive-muted uppercase">
+                            <p className="type-metadata mt-3 text-archive-muted uppercase">
                               {note.dateSaved
                                 ? `Date saved — ${formatDate(note.dateSaved)}`
                                 : "Date not recorded"}
                             </p>
                           </div>
                           {editingNoteId !== note.archiveId && (
-                            <div className="flex flex-wrap gap-x-3 text-[9px] tracking-[0.14em] uppercase">
+                            <div className="type-metadata flex flex-wrap gap-x-3 uppercase">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -717,9 +717,9 @@ export default function ReaderSpaceOverview({
                               aria-label={`Edit note on ${note.title}`}
                               value={noteDraft}
                               onChange={(event) => setNoteDraft(event.target.value)}
-                              className="min-h-32 w-full resize-y border border-archive-border bg-transparent p-4 font-serif text-lg leading-relaxed outline-none"
+                              className="type-copy min-h-32 w-full resize-y border border-archive-border bg-transparent p-4 font-serif outline-none"
                             />
-                            <div className="mt-4 flex flex-wrap gap-3 text-[9px] tracking-[0.14em] uppercase">
+                            <div className="type-metadata mt-4 flex flex-wrap gap-3 uppercase">
                               <button
                                 type="button"
                                 onClick={() => saveEditedNote(note)}
@@ -740,7 +740,7 @@ export default function ReaderSpaceOverview({
                             </div>
                           </div>
                         ) : (
-                          <p className="mt-5 max-w-4xl whitespace-pre-wrap font-serif text-lg leading-[1.7] text-archive-muted-strong">
+                          <p className="type-copy mt-5 max-w-4xl whitespace-pre-wrap font-serif text-archive-muted-strong">
                             {note.text}
                           </p>
                         )}
@@ -748,7 +748,7 @@ export default function ReaderSpaceOverview({
                     ))}
                   </div>
                 ) : (
-                  <p className="font-serif text-xl text-archive-muted-strong">
+                  <p className="type-lead font-serif text-archive-muted-strong">
                     Personal notes kept alongside your readings will appear here.
                   </p>
                 )}
@@ -756,7 +756,7 @@ export default function ReaderSpaceOverview({
 
               <section
                 id="reading-history"
-                className="scroll-mt-36 border-t border-archive-border py-14 sm:py-20"
+                className="archive-section-space scroll-mt-36 border-t border-archive-border"
               >
                 <SectionHeading title="Reading History" count={history.length} />
                 <div className="grid gap-12 lg:grid-cols-3 lg:gap-10">
@@ -766,7 +766,7 @@ export default function ReaderSpaceOverview({
                     ["Completed Works", completedWorks],
                   ].map(([title, records]) => (
                     <div key={title as string} className="min-w-0">
-                      <h3 className="mb-4 text-[10px] font-medium tracking-[0.16em] uppercase">
+                      <h3 className="type-metadata mb-4 font-medium uppercase">
                         {title as string}
                       </h3>
                       {(records as ReadingActivityRecord[]).length ? (
@@ -778,11 +778,11 @@ export default function ReaderSpaceOverview({
                             >
                               <Link
                                 href={`/works/${record.slug}`}
-                                className="font-serif text-lg leading-snug hover:opacity-60"
+                                className="type-reader-entry font-serif hover:opacity-60"
                               >
                                 {record.title}
                               </Link>
-                              <p className="mt-2 text-[9px] tracking-[0.1em] text-archive-muted uppercase">
+                              <p className="type-metadata mt-2 text-archive-muted uppercase">
                                 {title === "Completed Works"
                                   ? `Completed ${formatDate(record.completedAt ?? record.lastOpenedAt)}`
                                   : `${Math.round(record.progress)}% — ${formatDate(record.lastOpenedAt)}`}
@@ -791,7 +791,7 @@ export default function ReaderSpaceOverview({
                           ))}
                         </ul>
                       ) : (
-                        <p className="border-t border-archive-border pt-5 font-serif text-base italic text-archive-muted">
+                        <p className="type-copy border-t border-archive-border pt-5 font-serif italic text-archive-muted">
                           No entries yet.
                         </p>
                       )}
@@ -802,7 +802,7 @@ export default function ReaderSpaceOverview({
 
               <section
                 id="following"
-                className="scroll-mt-36 border-t border-archive-border py-14 sm:py-20"
+                className="archive-section-space scroll-mt-36 border-t border-archive-border"
               >
                 <SectionHeading title="Following" />
                 <div className="grid gap-x-10 md:grid-cols-3">
@@ -812,7 +812,7 @@ export default function ReaderSpaceOverview({
                     const pluralType = type === "series" ? "series" : `${type}s`;
                     return (
                       <div key={type} className="border-b border-archive-border py-6 md:border-b-0">
-                        <h3 className="text-[10px] font-medium tracking-[0.16em] uppercase">
+                        <h3 className="type-metadata font-medium uppercase">
                           {label}
                         </h3>
                         {items.length ? (
@@ -826,7 +826,7 @@ export default function ReaderSpaceOverview({
                               return (
                                 <li
                                   key={item.id}
-                                  className="border-b border-archive-border py-4 font-serif text-lg"
+                                  className="type-reader-entry border-b border-archive-border py-4 font-serif"
                                 >
                                   {href ? (
                                     <Link
@@ -843,7 +843,7 @@ export default function ReaderSpaceOverview({
                             })}
                           </ul>
                         ) : (
-                          <p className="mt-5 border-t border-archive-border pt-4 font-serif text-base italic text-archive-muted">
+                          <p className="type-copy mt-5 border-t border-archive-border pt-4 font-serif italic text-archive-muted">
                             No {pluralType} followed yet.
                           </p>
                         )}
@@ -855,7 +855,7 @@ export default function ReaderSpaceOverview({
 
               <section
                 id="milestones"
-                className="scroll-mt-36 border-t border-archive-border py-14 sm:py-20"
+                className="archive-section-space scroll-mt-36 border-t border-archive-border"
               >
                 <SectionHeading title="Milestones" count={milestones.filter((item) => item.achieved).length} />
                 <ul className="border-t border-archive-border">
@@ -864,11 +864,11 @@ export default function ReaderSpaceOverview({
                       key={milestone.title}
                       className="flex items-center justify-between gap-6 border-b border-archive-border py-5"
                     >
-                      <span className="font-serif text-lg sm:text-xl">
+                      <span className="type-reader-entry font-serif">
                         {milestone.title}
                       </span>
                       <span
-                        className={`shrink-0 text-[9px] font-medium tracking-[0.16em] uppercase ${
+                        className={`type-metadata shrink-0 font-medium uppercase ${
                           milestone.achieved
                             ? "text-foreground"
                             : "text-archive-muted"
@@ -883,15 +883,15 @@ export default function ReaderSpaceOverview({
 
               <section
                 id="preferences"
-                className="scroll-mt-36 border-t border-archive-border py-14 sm:py-20"
+                className="archive-section-space scroll-mt-36 border-t border-archive-border"
               >
                 <SectionHeading title="Preferences" />
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h3 className="text-[10px] font-medium tracking-[0.16em] uppercase">
+                    <h3 className="type-metadata font-medium uppercase">
                       Archive State
                     </h3>
-                    <p className="mt-3 max-w-xl font-serif text-lg leading-relaxed text-archive-muted-strong">
+                    <p className="type-copy mt-3 max-w-xl font-serif text-archive-muted-strong">
                       Choose the archive&apos;s Yin or Yang interpretation.
                     </p>
                   </div>

@@ -34,16 +34,16 @@ export default function WorksCatalogue({ works }: { works: WorkSummary[] }) {
         <header className="archive-gutter">
           <div className="archive-shell">
             <div className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
-              <p className="mb-4 text-right font-mono text-xs tracking-[0.24em] text-archive-muted">
+              <p className="type-metadata mb-4 text-right font-mono text-archive-muted">
                 01
               </p>
               <h1
                 id="works-title"
-                className="text-[21vw] leading-[0.78] font-bold tracking-[-0.085em] sm:text-[16vw] lg:text-[10rem] xl:text-[12rem]"
+                className="type-display"
               >
                 WORKS
               </h1>
-              <p className="mt-10 max-w-2xl text-base leading-relaxed text-archive-muted-strong sm:text-xl lg:mt-14 lg:text-2xl">
+              <p className="type-intro mt-10 max-w-2xl text-archive-muted-strong lg:mt-14">
                 The archive of essays, fragments, poetry, and philosophical inquiries.
               </p>
             </div>
@@ -59,10 +59,10 @@ export default function WorksCatalogue({ works }: { works: WorkSummary[] }) {
                   key={label}
                   className={`min-w-0 py-7 pr-4 md:pr-8 ${index > 0 ? "border-l border-archive-divider pl-4 md:pl-8" : ""} ${index > 1 ? "border-t border-archive-divider md:border-t-0" : ""}`}
                 >
-                  <dd className="max-w-full text-[clamp(2.5rem,8vw,7rem)] leading-none font-bold tracking-[-0.055em]">
+                  <dd className="type-stat max-w-full">
                     {value}
                   </dd>
-                  <dt className="mt-4 text-[9px] tracking-[0.22em] text-archive-muted uppercase sm:text-[10px]">
+                  <dt className="type-metadata mt-4 text-archive-muted uppercase">
                     {label}
                   </dt>
                 </div>
@@ -84,7 +84,7 @@ export default function WorksCatalogue({ works }: { works: WorkSummary[] }) {
                     key={filter}
                     type="button"
                     onClick={() => setActiveFilter(filter)}
-                    className={`inline-flex min-h-11 items-center border-b border-transparent px-1 text-[10px] tracking-[0.2em] uppercase transition-opacity duration-200 sm:text-xs ${
+                    className={`type-metadata inline-flex min-h-11 items-center border-b border-transparent px-1 uppercase transition-opacity duration-200 ${
                       activeFilter === filter
                         ? "border-foreground text-foreground"
                         : "text-archive-muted hover:text-foreground"
@@ -116,16 +116,16 @@ export default function WorksCatalogue({ works }: { works: WorkSummary[] }) {
                     href={`/works/${work.slug}`}
                     className="archive-panel group flex min-w-0 min-h-[390px] flex-col border-b border-archive-border-strong px-7 py-8 md:min-h-[420px] md:px-8 md:[&:nth-child(odd)]:border-r md:[&:nth-child(even)]:border-r-0 lg:min-h-[440px] lg:px-10 lg:py-10 lg:[&:nth-child(odd)]:border-r-0 lg:[&:nth-child(3n+1)]:border-r lg:[&:nth-child(3n+2)]:border-r"
                   >
-                    <p className="archive-panel-muted min-w-0 break-words text-[10px] font-medium tracking-[0.22em] text-archive-muted-strong uppercase sm:text-xs">
+                    <p className="type-metadata archive-panel-muted min-w-0 break-words font-medium text-archive-muted-strong uppercase">
                       {work.categoryLabel} — {work.archiveId}
                     </p>
-                    <h2 className="mt-8 min-w-0 max-w-[340px] break-words text-3xl leading-[1.05] font-bold tracking-[-0.04em] sm:text-4xl">
+                    <h2 className="type-work-heading mt-8 min-w-0 max-w-[340px] break-words">
                       {work.title}
                     </h2>
-                    <p className="archive-panel-muted mt-8 min-w-0 break-words font-serif text-[17px] leading-[1.55] text-archive-muted-strong lg:text-lg">
+                    <p className="type-copy archive-panel-muted mt-8 min-w-0 break-words font-serif text-archive-muted-strong">
                       {work.excerpt}
                     </p>
-                    <div className="archive-panel-muted mt-auto flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t border-archive-border pt-5 text-[9px] tracking-[0.18em] text-archive-muted uppercase sm:text-[10px]">
+                    <div className="type-metadata archive-panel-muted mt-auto flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t border-archive-border pt-5 text-archive-muted uppercase">
                       <time className="min-w-0">{work.date}</time>
                       <span className="shrink-0">{work.readingTime}</span>
                     </div>
