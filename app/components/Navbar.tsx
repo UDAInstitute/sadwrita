@@ -61,7 +61,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-8 min-[64rem]:flex">
           {[...primaryLinks, ...secondaryLinks].map((link) => {
             const isActive = isActiveRoute(pathname, link.href);
 
@@ -78,11 +78,11 @@ export default function Navbar() {
           })}
         </div>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-5 min-[64rem]:flex">
           <ThemeToggle />
         </div>
 
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex items-center gap-3 min-[64rem]:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -103,7 +103,7 @@ export default function Navbar() {
         id="primary-mobile-navigation"
         aria-label="Mobile navigation"
         hidden={!mobileMenuOpen}
-        className="archive-gutter absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain border-y border-archive-border bg-background/95 py-3 backdrop-blur-md sm:max-h-[calc(100svh-6rem)] lg:hidden"
+        className="archive-gutter absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto overscroll-contain border-y border-archive-border bg-background/95 py-3 backdrop-blur-md sm:max-h-[calc(100svh-6rem)] min-[64rem]:hidden"
       >
         <div className="archive-shell">
           {mobileLinks.map((link) => {

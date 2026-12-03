@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import Navbar from "./Navbar";
+import WorkDurations from "./WorkDurations";
 import type { WorkSummary } from "../../lib/work-types";
 
 const filters = ["ALL", "ESSAYS", "PHILOSOPHY", "FRAGMENTS", "POETRY", "NOTES"];
@@ -127,7 +128,15 @@ export default function WorksCatalogue({ works }: { works: WorkSummary[] }) {
                     </p>
                     <div className="type-metadata archive-panel-muted mt-auto flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t border-archive-border pt-5 text-archive-muted uppercase">
                       <time className="min-w-0">{work.date}</time>
-                      <span className="shrink-0">{work.readingTime}</span>
+                      {work.audioUrl ? (
+                        <WorkDurations
+                          readingTime={work.readingTime}
+                          listeningTime={work.listeningTime}
+                          className="shrink-0 justify-end"
+                        />
+                      ) : (
+                        <span className="shrink-0">{work.readingTime}</span>
+                      )}
                     </div>
                   </Link>
                 ))}

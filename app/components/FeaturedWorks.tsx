@@ -37,7 +37,7 @@ export default function FeaturedWorks() {
             >
               <article
                 className="
-                  flex min-h-[300px] min-w-0 flex-col
+                  flex h-full min-h-[300px] min-w-0 flex-col
                   border-b border-white/30 bg-black
                   px-7 py-8 text-white
                   transition-colors duration-300

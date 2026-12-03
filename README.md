@@ -38,6 +38,24 @@ The article body, written in Markdown.
 
 Supported categories are `ESSAYS`, `PHILOSOPHY`, `FRAGMENTS`, `POETRY`, and `NOTES`. `subtitle`, `featured`, `featuredOrder`, `featuredExcerpt`, `related`, and `relatedExcerpt` are optional. `archiveId` values must be unique. Existing archive IDs can provide `legacyArchiveId` when an identifier changes so saved reader actions remain available.
 
+To make a work listenable, place its audio file in `public/audio/` and add both `audioUrl` and `listeningTime` to its frontmatter. `audioUrl` may also be an HTTPS URL. Both fields must be provided together:
+
+```md
+---
+title: A New Essay
+category: ESSAYS
+archiveId: SAD-ESS-024
+excerpt: A short description for the catalogue.
+date: November 2026
+readingTime: 6 min read
+listeningTime: 11 min
+audioUrl: /audio/a-new-essay.mp3
+---
+The article body, written in Markdown.
+```
+
+The Works catalogue then displays both durations. The article page provides the READ / LISTEN selector and a monochrome player with play/pause, seeking, current time, and duration. No audio files are bundled by default; only add these fields after the referenced recording is available.
+
 ## Progressive Web App
 
 SADWRITA can be installed from supported mobile and desktop browsers. Serve the production site over HTTPS; on iPhone or iPad, use Safari's Share menu and choose **Add to Home Screen**. Android and desktop browsers provide their native install option when available.

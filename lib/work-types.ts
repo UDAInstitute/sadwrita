@@ -17,6 +17,8 @@ export type WorkSummary = {
   relatedExcerpt?: string;
   date: string;
   readingTime: string;
+  listeningTime?: string;
+  audioUrl?: string;
   subtitle?: string;
   featured: boolean;
   featuredOrder?: number;

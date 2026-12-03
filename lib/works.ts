@@ -72,6 +72,30 @@ function optionalPositiveInteger(
   return value;
 }
 
+function optionalAudioUrl(
+  data: Record<string, unknown>,
+  field: string,
+  fileName: string,
+) {
+  const value = optionalString(data, field, fileName);
+  if (value === undefined) return undefined;
+
+  const isLocalPath = value.startsWith("/") && !value.startsWith("//");
+  let isSecureRemoteUrl = false;
+  try {
+    isSecureRemoteUrl = new URL(value).protocol === "https:";
+  } catch {
+    isSecureRemoteUrl = false;
+  }
+
+  if (!isLocalPath && !isSecureRemoteUrl) {
+    throw new Error(
+      `Invalid "${field}" in ${fileName}; expected a site path or HTTPS URL.`,
+    );
+  }
+  return value;
+}
+
 function parseWork(fileName: string): Work {
   const slug = path.basename(fileName, ".md");
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
@@ -95,6 +119,13 @@ function parseWork(fileName: string): Work {
   if (!content) {
     throw new Error(`Missing Markdown article body in ${fileName}.`);
   }
+  const audioUrl = optionalAudioUrl(data, "audioUrl", fileName);
+  const listeningTime = optionalString(data, "listeningTime", fileName);
+  if (Boolean(audioUrl) !== Boolean(listeningTime)) {
+    throw new Error(
+      `Both "audioUrl" and "listeningTime" must be provided together in ${fileName}.`,
+    );
+  }
 
   return {
     slug,
@@ -108,6 +139,8 @@ function parseWork(fileName: string): Work {
     relatedExcerpt: optionalString(data, "relatedExcerpt", fileName),
     date,
     readingTime: requiredString(data, "readingTime", fileName),
+    listeningTime,
+    audioUrl,
     subtitle: optionalString(data, "subtitle", fileName),
     featured: optionalBoolean(data, "featured", fileName),
     featuredOrder: optionalPositiveInteger(data, "featuredOrder", fileName),
@@ -153,6 +186,8 @@ export function toWorkSummary(work: Work): WorkSummary {
     relatedExcerpt: work.relatedExcerpt,
     date: work.date,
     readingTime: work.readingTime,
+    listeningTime: work.listeningTime,
+    audioUrl: work.audioUrl,
     subtitle: work.subtitle,
     featured: work.featured,
     featuredOrder: work.featuredOrder,

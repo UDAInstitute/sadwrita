@@ -7,6 +7,8 @@ import Marginalia from "./Marginalia";
 import ReaderActions from "./ReaderActions";
 import ThemeToggle from "./ThemeToggle";
 import PersistentHeader from "./PersistentHeader";
+import ArticleAudioPlayer from "./ArticleAudioPlayer";
+import WorkDurations from "./WorkDurations";
 import ReactMarkdown, { type Components } from "react-markdown";
 import type { Work, WorkSummary } from "../../lib/work-types";
 import {
@@ -61,6 +63,7 @@ export default function ArticleReader({
   const articleTitle = work.title;
   const archiveId = work.archiveId;
   const [progress, setProgress] = useState(0);
+  const [readingMode, setReadingMode] = useState<"read" | "listen">("read");
   const storageKey = `sadwrita-reading-position-${work.slug}`;
   const totalPages = Math.max(
     1,
@@ -246,9 +249,52 @@ export default function ArticleReader({
           )}
           <div className={`mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 border-y ${border} py-4 text-[9px] tracking-[0.18em] uppercase sm:text-[10px] ${muted}`}>
             <time>{work.date}</time>
-            <span aria-hidden="true">/</span>
-            <span>{work.readingTime}</span>
+            {!work.audioUrl && (
+              <>
+                <span aria-hidden="true">/</span>
+                <span>{work.readingTime}</span>
+              </>
+            )}
           </div>
+          {work.audioUrl && work.listeningTime && (
+            <>
+              <WorkDurations
+                readingTime={work.readingTime}
+                listeningTime={work.listeningTime}
+                className={`mt-4 justify-center text-[9px] tracking-[0.18em] uppercase sm:text-[10px] ${muted}`}
+              />
+              <div className={`mt-3 flex min-h-11 items-center justify-center gap-3 text-[10px] tracking-[0.2em] uppercase ${muted}`}>
+                <button
+                  type="button"
+                  aria-pressed={readingMode === "read"}
+                  onClick={() => setReadingMode("read")}
+                  className={`min-h-11 border-b px-1 transition-opacity hover:opacity-60 ${
+                    readingMode === "read"
+                      ? "border-foreground text-foreground"
+                      : "border-transparent"
+                  }`}
+                >
+                  Read
+                </button>
+                <span aria-hidden="true">/</span>
+                <button
+                  type="button"
+                  aria-pressed={readingMode === "listen"}
+                  onClick={() => setReadingMode("listen")}
+                  className={`min-h-11 border-b px-1 transition-opacity hover:opacity-60 ${
+                    readingMode === "listen"
+                      ? "border-foreground text-foreground"
+                      : "border-transparent"
+                  }`}
+                >
+                  Listen
+                </button>
+              </div>
+              {readingMode === "listen" && (
+                <ArticleAudioPlayer audioUrl={work.audioUrl} title={work.title} />
+              )}
+            </>
+          )}
         </header>
 
         <div className="ml-0 mr-auto mt-16 max-w-[1200px] items-start sm:mt-20 lg:mt-24 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(220px,260px)] lg:gap-8 xl:gap-[43px]">
