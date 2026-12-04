@@ -9,6 +9,7 @@ import {
   saveFollowedItems,
   type FollowedItem,
 } from "../../lib/reader-space-data";
+import { books, type Book } from "../../lib/books";
 
 type Filter =
   | "all"
@@ -46,37 +47,6 @@ export default function BooksPage() {
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
-  const books = [
-    {
-      archiveId: "SAD-BOK-001",
-      status: "writing",
-      title: "The Dogs of Kajola",
-      description:
-        "A meditation on what is passed down without being asked for — land, language, grief, and the quiet obligations of being born into a story already underway.",
-      chapters: [
-        "Kpaja Kpaja",
-        "The Enforcer",
-        "The Speaker",
-        "The Debt",
-        "The Long View",
-      ],
-    },
-    {
-      archiveId: "SAD-BOK-002",
-      status: "editing",
-      title: "The Path to Sight",
-      description:
-        "An inquiry into the deep time of stones, and what the mineral world can teach a species that has forgotten how to think on the scale of millennia.",
-      chapters: [
-        "Obaluaye",
-        "The Cave of New Hope",
-        "Mineral Time",
-        "Deep Continuity",
-        "The Long Archive",
-      ],
-    },
-  ];
-
   const filters = [
     { label: "ALL", value: "all" as const },
     { label: "WRITING", value: "writing" as const },
@@ -90,7 +60,7 @@ export default function BooksPage() {
       ? books
       : books.filter((book) => book.status === activeFilter);
 
-  const toggleFollowedBook = (book: (typeof books)[number]) => {
+  const toggleFollowedBook = (book: Book) => {
     try {
       const currentItems = getFollowedItems();
       const alreadyFollowed = currentItems.some(
