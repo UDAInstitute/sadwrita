@@ -249,7 +249,7 @@
   }
 }
 
-@media (min-width: 80rem) {
+@media (min-width: 64rem) {
   .type-index-link {
     font-size: clamp(1.25rem, 2vw, 2rem);
   }

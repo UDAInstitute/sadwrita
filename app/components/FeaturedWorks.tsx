@@ -28,7 +28,7 @@ export default function FeaturedWorks() {
           </Link>
         </header>
 
-        <div className="mt-12 grid grid-cols-1 border border-black/35 bg-transparent sm:mt-20 md:grid-cols-2 lg:mt-24 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 border border-black/35 bg-transparent sm:mt-20 md:grid-cols-2 lg:mt-24 min-[64rem]:grid-cols-3">
           {works.map((work) => (
             <Link
               key={work.archiveId}
