@@ -52,7 +52,7 @@ export default function HomepageSectionBooksInFormation() {
         <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 sm:grid-cols-2 sm:gap-10 min-[64rem]:grid-cols-3 min-[64rem]:gap-12">
           {booksInFormation.map((book) => (
             <article key={book.archiveId} className="min-w-0">
-              <div className="relative flex aspect-square flex-col justify-between overflow-hidden bg-foreground p-6 text-background sm:p-8">
+              <div className="relative flex aspect-[3/4] flex-col justify-between overflow-hidden bg-foreground p-6 text-background sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <Image
                     src="/images/Raven.png"
