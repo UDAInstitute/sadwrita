@@ -15,15 +15,8 @@ export default function HomepageSectionProposition() {
         </p>
 
         <blockquote className="mx-auto mt-10 max-w-6xl text-center font-serif text-[clamp(1.5rem,4.2vw,3.75rem)] leading-[1.14] tracking-[-0.035em] italic sm:mt-14">
-          “This is not a website. It is the early foundation of a literary
-          institution — a room where thought is permitted to keep its
-          appointment with the reader, and where the raven keeps the archive
-          when no one is looking.”
+          “This is not a website. It is the early foundation of a literary archive where essays, narratives, and transmedia worlds are developed, preserved, and shared across mediums..”
         </blockquote>
-
-        <p className="type-metadata mt-8 text-center text-black/60 uppercase sm:mt-10">
-          — Aiku, Keeper of SADWRITA
-        </p>
 
         <div className="mt-14 text-center sm:mt-16">
           <Link

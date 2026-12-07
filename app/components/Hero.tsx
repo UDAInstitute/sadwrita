@@ -14,7 +14,7 @@ export default function Hero() {
         </h1>
 
         <p className="type-kicker mt-10 text-archive-muted-strong uppercase sm:mt-12 lg:mt-14">
-          A Literary Archive &amp; Publishing Imprint
+          A Literary Archive + Transmedia Studio
         </p>
       </div>
     </section>
